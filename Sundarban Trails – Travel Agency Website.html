@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sundarban Trails | Discover Bangladesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f4a3c;--green-2:#1d6b56;--gold:#d4a853;--cream:#f5f4ef;--text:#2b2b2b;--muted:#666;--white:#fff;--radius:10px;--shadow:0 8px 24px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.container{width:min(1140px,92%);margin:auto}
+section{padding:90px 0}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--green-2);font-weight:600;display:block;margin-bottom:10px}
+.btn{display:inline-block;background:var(--gold);color:#1a1a1a;padding:13px 26px;border-radius:4px;font-weight:600;border:0;cursor:pointer;font-size:15px;transition:.25s}
+.btn:hover{background:#c49538;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;font-family:"Playfair Display",serif;color:var(--green)}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:18px}
+.logo small{display:block;font-family:"DM Sans";font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:500}
+.menu{display:flex;gap:28px;list-style:none}
+.menu a{font-weight:500;font-size:15px;color:#444;position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:.3s}
+.menu a:hover,.menu a.active{color:var(--green)}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--green)}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:560px;color:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,40,35,.85),rgba(10,40,35,.25))}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.slide .content{position:relative;z-index:1;max-width:620px;margin-left:8%;padding-top:70px}
+.slide h1{font-size:clamp(40px,6vw,68px);margin-bottom:8px}
+.slide h1 em{color:var(--gold);font-weight:500}
+.slide p{font-size:18px;margin:18px 0 28px;opacity:.92}
+.controls{position:absolute;right:6%;bottom:40px;z-index:2;display:flex;gap:12px;align-items:center;color:#fff}
+.controls button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.2);color:#fff;cursor:pointer;font-size:18px}
+.dots{display:flex;gap:8px;margin-right:10px}
+.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+.dots span.on{background:var(--gold)}
+
+/* Welcome */
+.welcome{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.welcome h2{font-size:clamp(34px,4vw,48px)}
+.welcome h2 em{color:var(--green-2)}
+.welcome p{font-size:19px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.stat{text-align:center;padding:20px;border-top:3px solid var(--gold);background:var(--cream)}
+.stat strong{display:block;font-family:"Playfair Display",serif;font-size:32px;color:var(--green)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* Section heading */
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.head h2{font-size:clamp(30px,3.5vw,42px);color:var(--green)}
+.bg-cream{background:var(--cream)}
+
+/* Destinations */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:8px 18px;border:1px solid #ccc;background:#fff;border-radius:30px;cursor:pointer;font-size:14px;font-family:inherit}
+.filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card .img{height:200px;position:relative}
+.card .img .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);padding:4px 10px;font-size:11px;letter-spacing:1.5px;font-weight:600;color:var(--green);border-radius:3px}
+.card .body{padding:22px}
+.card small{font-size:11px;letter-spacing:2px;color:var(--green-2);font-weight:600;text-transform:uppercase}
+.card h3{font-size:24px;margin:6px 0 8px;color:var(--text)}
+.card p{color:var(--muted);font-size:15px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.price{font-weight:600;color:var(--green)}
+.link{color:var(--green-2);font-weight:600;font-size:14px;background:none;border:0;cursor:pointer;font-family:inherit}
+
+/* Packages */
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.pkg{border:1px solid #e3e3e3;border-radius:var(--radius);padding:32px 26px;background:#fff;position:relative}
+.pkg.featured{background:var(--green);color:#fff;border-color:var(--green);transform:scale(1.03)}
+.pkg.featured p,.pkg.featured li{color:#dfeee9}
+.pkg .badge{position:absolute;top:-12px;right:20px;background:var(--gold);color:#222;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px}
+.pkg h3{font-size:26px;margin-bottom:6px}
+.pkg .amount{font-size:34px;font-family:"Playfair Display",serif;margin:14px 0}
+.pkg .amount small{font-size:14px;font-family:"DM Sans"}
+.pkg ul{list-style:none;margin:18px 0 26px}
+.pkg li{padding:7px 0;border-bottom:1px dashed #ddd;font-size:15px;color:var(--muted)}
+.pkg li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.pkg .btn{width:100%;text-align:center}
+
+/* Booking */
+.booking{background:var(--green);color:#fff}
+.booking .eyebrow{color:var(--gold)}
+.booking h2{font-size:clamp(30px,3.5vw,42px);margin-bottom:10px}
+.booking-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+.booking-grid p{opacity:.9}
+.perks{list-style:none;margin-top:24px}
+.perks li{padding:8px 0;opacity:.95}
+.perks li::before{content:"★ ";color:var(--gold)}
+form{background:#fff;color:var(--text);padding:34px;border-radius:var(--radius);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#444}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d6d6d6;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{resize:vertical;min-height:90px}
+.err{color:#c0392b;font-size:12px;min-height:16px;margin-top:4px}
+.success{display:none;grid-column:1/-1;background:#e6f4ee;color:var(--green);padding:16px;border-radius:6px;font-weight:500}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{height:440px;border-radius:var(--radius);background:linear-gradient(160deg,#1d6b56,#0a2e26);position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:30px;font-family:"Playfair Display",serif;font-size:30px}
+.about-visual::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:40px solid rgba(212,168,83,.25);top:-60px;right:-60px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.values div{border-left:3px solid var(--gold);padding-left:14px}
+.values strong{display:block;color:var(--green)}
+.values span{font-size:14px;color:var(--muted)}
+
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.quote{background:#fff;padding:30px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.quote p{font-style:italic;color:#444;margin-bottom:18px}
+.quote b{color:var(--green)}
+.quote small{display:block;color:var(--muted)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.info p{margin:12px 0;color:var(--muted)}
+.info strong{color:var(--green)}
+.contact form{box-shadow:var(--shadow)}
+
+/* Footer */
+footer{background:#0a2e26;color:#c8d8d2;padding:60px 0 24px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;margin-bottom:14px;font-family:"Playfair Display",serif;font-size:18px}
+footer ul{list-style:none}
+footer li{margin-bottom:8px;font-size:14px}
+footer a:hover{color:var(--gold)}
+.copy{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;max-width:520px;width:100%;border-radius:var(--radius);padding:34px;position:relative}
+.modal-box h3{color:var(--green);margin-bottom:8px;font-size:28px}
+.modal-box ul{list-style:none;margin:14px 0}
+.modal-box li{padding:6px 0;border-bottom:1px solid #eee;font-size:15px}
+.close{position:absolute;top:12px;right:16px;background:none;border:0;font-size:26px;cursor:pointer;color:#666}
+
+/* Responsive */
+@media(max-width:900px){
+  .menu{position:fixed;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:center;gap:0;padding:10px 0;box-shadow:0 10px 20px rgba(0,0,0,.08);transform:translateY(-150%);transition:.35s;z-index:-1}
+  .menu.open{transform:none}
+  .menu li{width:100%;text-align:center}
+  .menu a{display:block;padding:14px}
+  .burger{display:block}
+  .welcome,.about,.booking-grid,.contact{grid-template-columns:1fr;gap:30px}
+  .pkg.featured{transform:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  section{padding:64px 0}
+  form{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .slide .content{margin-left:6%}
+  .controls{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <div class="logo-mark">ST</div>
+      <div>Sundarban <span style="color:var(--green-2)">Trails</span><small>DISCOVER BANGLADESH</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- Hero slider -->
+<div class="hero" id="home">
+  <div class="slide on">
+    <div class="slide-bg" style="background-image:linear-gradient(135deg,#1d6b56,#0a2e26)"></div>
+    <div class="content">
+      <span class="eyebrow" style="color:var(--gold)">Travel with local experts</span>
+      <h1>Small moments.<br><em>Big discoveries.</em></h1>
+      <p>Thoughtfully planned tours, friendly guides and transparent prices.</p>
+      <a href="#booking" class="btn">Book your trip</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:linear-gradient(135deg,#c9824a,#5a3a1f)"></div>
+    <div class="content">
+      <span class="eyebrow" style="color:var(--gold)">Golden coastlines</span>
+      <h1>Sunsets at<br><em>Cox's Bazar</em></h1>
+      <p>World's longest natural sea beach, fresh seafood and calm mornings.</p>
+      <a href="#destinations" class="btn">Explore destinations</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:linear-gradient(135deg,#2c5f3f,#0b2a1e)"></div>
+    <div class="content">
+      <span class="eyebrow" style="color:var(--gold)">Into the mangroves</span>
+      <h1>Wild waterways of<br><em>the Sundarbans</em></h1>
+      <p>Spot the Royal Bengal tiger's world on a guided river journey.</p>
+      <a href="#packages" class="btn">View packages</a>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="dots" id="dots"></div>
+    <button id="prev" aria-label="Previous">‹</button>
+    <button id="next" aria-label="Next">›</button>
+  </div>
+</div>
+
+<!-- Welcome -->
+<section>
+  <div class="container welcome">
+    <div>
+      <span class="eyebrow">Welcome to Sundarban Trails</span>
+      <h2>Travel closer.<br><em>Feel more.</em></h2>
+    </div>
+    <div>
+      <p>We are a Dhaka-based travel agency helping curious travellers discover Bangladesh through responsible, comfortable and memorable local journeys.</p>
+      <div class="stats">
+        <div class="stat"><strong>12+</strong><span>Destinations</span></div>
+        <div class="stat"><strong>3,000+</strong><span>Happy travellers</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Average rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="bg-cream" id="about">
+  <div class="container about">
+    <div class="about-visual">Local guides.<br>Honest prices.</div>
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2 style="font-size:40px;color:var(--green);margin-bottom:16px">Why travel with us?</h2>
+      <p style="color:var(--muted)">Founded by people who grew up on these rivers and roads, we design trips that respect local communities, the environment and your budget.</p>
+      <div class="values">
+        <div><strong>Local guides</strong><span>Licensed guides who know every route.</span></div>
+        <div><strong>Transparent pricing</strong><span>No hidden fees, ever.</span></div>
+        <div><strong>Responsible travel</strong><span>Community-friendly, low impact tours.</span></div>
+        <div><strong>24/7 support</strong><span>We are one call away during your trip.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations -->
+<section id="destinations">
+  <div class="container">
+    <div class="head">
+      <div><span class="eyebrow">Handpicked for you</span><h2>Popular escapes</h2></div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="beach">Beach</button>
+      <button data-f="nature">Nature</button>
+      <button data-f="hills">Hills</button>
+      <button data-f="heritage">Heritage</button>
+    </div>
+    <div class="grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- Packages -->
+<section class="bg-cream" id="packages">
+  <div class="container">
+    <div class="head">
+      <div><span class="eyebrow">Tour packages</span><h2>Choose your journey</h2></div>
+    </div>
+    <div class="pkgs">
+      <div class="pkg">
+        <h3>Weekend Getaway</h3>
+        <p>2 days · 1 night</p>
+        <div class="amount">৳ 8,500 <small>/ person</small></div>
+        <ul>
+          <li>Transport from Dhaka</li>
+          <li>Comfortable stay</li>
+          <li>Breakfast included</li>
+          <li>English/Bangla guide</li>
+        </ul>
+        <button class="btn btn-outline" data-pkg="Weekend Getaway">Book now</button>
+      </div>
+      <div class="pkg featured">
+        <span class="badge">Most popular</span>
+        <h3>Sundarban Explorer</h3>
+        <p>4 days · 3 nights</p>
+        <div class="amount">৳ 18,900 <small>/ person</small></div>
+        <ul>
+          <li>Launch cruise on the river</li>
+          <li>Wildlife watch trips</li>
+          <li>All meals included</li>
+          <li>Expert naturalist guide</li>
+        </ul>
+        <button class="btn" data-pkg="Sundarban Explorer">Book now</button>
+      </div>
+      <div class="pkg">
+        <h3>Coast & Hills</h3>
+        <p>6 days · 5 nights</p>
+        <div class="amount">৳ 24,500 <small>/ person</small></div>
+        <ul>
+          <li>Cox's Bazar beach stay</li>
+          <li>Bandarban hill trek</li>
+          <li>Airport / bus transfers</li>
+          <li>Travel insurance</li>
+        </ul>
+        <button class="btn btn-outline" data-pkg="Coast & Hills">Book now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="booking" id="booking">
+  <div class="container booking-grid">
+    <div>
+      <span class="eyebrow">Book your trip</span>
+      <h2>Reserve your spot</h2>
+      <p>Fill in the form and our team will confirm your booking within 24 hours.</p>
+      <ul class="perks">
+        <li>Free cancellation up to 7 days before</li>
+        <li>Secure payment options (bKash, Nagad, card)</li>
+        <li>Group discounts for 6+ travellers</li>
+      </ul>
+    </div>
+    <form id="bookingForm" novalidate>
+      <div>
+        <label for="name">Full name</label>
+        <input id="name" placeholder="Your name">
+        <div class="err" data-for="name"></div>
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" placeholder="01XXXXXXXXX">
+        <div class="err" data-for="phone"></div>
+      </div>
+      <div class="full">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com">
+        <div class="err" data-for="email"></div>
+      </div>
+      <div>
+        <label for="pkg">Package</label>
+        <select id="pkg">
+          <option>Weekend Getaway</option>
+          <option selected>Sundarban Explorer</option>
+          <option>Coast & Hills</option>
+          <option>Custom trip</option>
+        </select>
+      </div>
+      <div>
+        <label for="date">Travel date</label>
+        <input id="date" type="date">
+        <div class="err" data-for="date"></div>
+      </div>
+      <div>
+        <label for="guests">Travellers</label>
+        <input id="guests" type="number" min="1" max="50" value="2">
+        <div class="err" data-for="guests"></div>
+      </div>
+      <div>
+        <label for="pay">Payment</label>
+        <select id="pay">
+          <option>bKash</option><option>Nagad</option><option>Card</option><option>Pay at office</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="note">Special requests</label>
+        <textarea id="note" placeholder="Dietary needs, accessibility, anything else"></textarea>
+      </div>
+      <div class="full">
+        <button class="btn" type="submit" style="width:100%">Confirm booking request</button>
+      </div>
+      <div class="success" id="success">Thanks! Your request has been received. We will contact you shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section>
+  <div class="container">
+    <div class="head">
+      <div><span class="eyebrow">Traveller stories</span><h2>What our guests say</h2></div>
+    </div>
+    <div class="quotes">
+      <div class="quote"><p>"Our guide made the Sundarbans come alive. Everything was exactly as promised."</p><b>Rafiq H.</b><small>Sundarban Explorer</small></div>
+      <div class="quote"><p>"Clean rooms, fresh seafood and zero stress. Perfect family trip to Cox's Bazar."</p><b>Nusrat J.</b><small>Coast & Hills</small></div>
+      <div class="quote"><p>"Transparent pricing and friendly team. I'll definitely book again for Sylhet."</p><b>Tanvir A.</b><small>Weekend Getaway</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="bg-cream" id="contact">
+  <div class="container contact">
+    <div class="info">
+      <span class="eyebrow">Contact us</span>
+      <h2 style="font-size:40px;color:var(--green);margin-bottom:16px">Let's plan your trip</h2>
+      <p><strong>Office:</strong> House 12, Road 5, Dhanmondi, Dhaka</p>
+      <p><strong>Phone:</strong> +880 1XXX-XXXXXX</p>
+      <p><strong>Email:</strong> hello@sundarbantrails.com</p>
+      <p><strong>Hours:</strong> Sat–Thu, 9:00 AM – 8:00 PM</p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="full"><label for="cname">Name</label><input id="cname" placeholder="Your name"><div class="err" data-for="cname"></div></div>
+      <div class="full"><label for="cemail">Email</label><input id="cemail" type="email" placeholder="you@example.com"><div class="err" data-for="cemail"></div></div>
+      <div class="full"><label for="msg">Message</label><textarea id="msg" placeholder="How can we help?"></textarea><div class="err" data-for="msg"></div></div>
+      <div class="full"><button class="btn" type="submit" style="width:100%">Send message</button></div>
+      <div class="success" id="csuccess">Message sent! We'll get back to you soon.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <h4>Sundarban Trails</h4>
+      <p>Discover Bangladesh with local experts, honest prices and responsible travel.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Packages</a></li><li><a href="#booking">Booking</a></li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Terms</a></li></ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul>
+    </div>
+  </div>
+  <div class="container copy">© 2026 Sundarban Trails. All rights reserved.</div>
+</footer>
+
+<!-- Modal for package/destination enquiry -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <h3 id="mTitle"></h3>
+    <p id="mText" style="color:var(--muted)"></p>
+    <ul id="mList"></ul>
+    <a href="#booking" class="btn" id="mBook">Book this trip</a>
+  </div>
+</div>
+
+<script>
+// Hero slider
+const slides=[...document.querySelectorAll('.slide')];
+const dotsWrap=document.getElementById('dots');
+let cur=0,timer;
+slides.forEach((_,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);dotsWrap.appendChild(d)});
+const dots=[...dotsWrap.children];
+function go(i){slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');dots[cur].classList.add('on');}
+function auto(){clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}
+document.getElementById('next').onclick=()=>{go(cur+1);auto()};
+document.getElementById('prev').onclick=()=>{go(cur-1);auto()};
+go(0);auto();
+
+// Mobile menu
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// Active nav on scroll
+const navLinks=[...menu.querySelectorAll('a')];
+window.addEventListener('scroll',()=>{
+  let id='home';
+  document.querySelectorAll('section[id],div[id="home"]').forEach(s=>{if(window.scrollY>=s.offsetTop-120)id=s.id});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+});
+
+// Destinations data
+const destinations=[
+  {name:"Cox's Bazar",place:'Chattogram',type:'beach',desc:'Long sandy beaches, sea views and fresh seafood.',price:'৳ 7,500',grad:'linear-gradient(135deg,#8fc3d0,#2b7a92)'},
+  {name:'The Sundarbans',place:'Khulna',type:'nature',desc:'Winding waterways and rich mangrove life.',price:'৳ 12,000',grad:'linear-gradient(135deg,#f2a25c,#4a2f1a)'},
+  {name:'Sylhet',place:'Sylhet',type:'hills',desc:'Tea gardens, green hills and peaceful landscapes.',price:'৳ 9,000',grad:'linear-gradient(135deg,#6fae8c,#1b4d3e)'},
+  {name:'Bandarban',place:'Chattogram Hill Tracts',type:'hills',desc:'Misty hill tracts, trekking trails and tribal villages.',price:'৳ 10,500',grad:'linear-gradient(135deg,#9bb98a,#34573f)'},
+  {name:'Paharpur',place:'Naogaon',type:'heritage',desc:'Ancient Buddhist monastery ruins, a UNESCO site.',price:'৳ 5,500',grad:'linear-gradient(135deg,#d8c7a4,#7a6242)'},
+  {name:'Kuakata',place:'Patuakhali',type:'beach',desc:'Sunrise and sunset from one sandy shoreline.',price:'৳ 8,000',grad:'linear-gradient(135deg,#f6c98b,#c26a3b)'}
+];
+const grid=document.getElementById('destGrid');
+function renderDest(f){
+  grid.innerHTML='';
+  destinations.filter(d=>f==='all'||d.type===f).forEach(d=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<div class="img" style="background:${d.grad}"><span class="tag">${d.type.toUpperCase()}</span></div>
+      <div class="body"><small>${d.place}</small><h3>${d.name}</h3><p>${d.desc}</p>
+      <div class="foot"><span class="price">From ${d.price}</span><button class="link">Explore trip →</button></div></div>`;
+    c.querySelector('.link').onclick=()=>openModal(d.name,d.desc,['Duration: flexible','Transport from Dhaka available','Guided tours included','Small group options'],'Book this trip');
+    grid.appendChild(c);
+  });
+}
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');renderDest(b.dataset.f);
+});
+renderDest('all');
+
+// Modal
+const modal=document.getElementById('modal');
+function openModal(t,txt,list,btn){
+  mTitle.textContent=t;mText.textContent=txt;
+  mList.innerHTML=list.map(i=>`<li>${i}</li>`).join('');
+  mBook.textContent=btn;modal.classList.add('open');
+}
+closeModal.onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+document.querySelectorAll('[data-pkg]').forEach(b=>b.onclick=()=>{
+  document.getElementById('pkg').value=b.dataset.pkg;
+  document.getElementById('booking').scrollIntoView();
+});
+
+// Validation helpers
+function setErr(id,msg){document.querySelector(`[data-for="${id}"]`).textContent=msg||'';}
+const phoneOk=p=>/^(\+?880|0)1[3-9]\d{8}$/.test(p.replace(/[\s-]/g,''));
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+// Booking form
+bookingForm.onsubmit=e=>{
+  e.preventDefault();let ok=true;
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const date=document.getElementById('date').value;
+  const guests=+document.getElementById('guests').value;
+  setErr('name',name.length<2?'Please enter your name':'');
+  setErr('phone',phoneOk(phone)?'':'Enter a valid BD phone number');
+  setErr('email',emailOk(email)?'':'Enter a valid email');
+  setErr('date',date?'':'Choose a travel date');
+  setErr('guests',guests>=1&&guests<=50?'':'1–50 travellers only');
+  ['name','phone','email','date','guests'].forEach(id=>{if(document.querySelector(`[data-for="${id}"]`).textContent)ok=false});
+  if(ok){success.style.display='block';bookingForm.reset();document.getElementById('guests').value=2;setTimeout(()=>success.style.display='none',6000);}
+};
+
+// Contact form
+contactForm.onsubmit=e=>{
+  e.preventDefault();let ok=true;
+  const n=cname.value.trim(),em=cemail.value.trim(),m=msg.value.trim();
+  setErr('cname',n.length<2?'Please enter your name':'');
+  setErr('cemail',emailOk(em)?'':'Enter a valid email');
+  setErr('msg',m.length<10?'Message should be at least 10 characters':'');
+  ['cname','cemail','msg'].forEach(id=>{if(document.querySelector(`[data-for="${id}"]`).textContent)ok=false});
+  if(ok){csuccess.style.display='block';contactForm.reset();setTimeout(()=>csuccess.style.display='none',6000);}
+};
+</script>
+</body>
+</html>
